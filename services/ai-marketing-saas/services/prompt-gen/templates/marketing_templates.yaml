@@ -1,0 +1,305 @@
+# Configuration des templates de prompts marketing
+
+# Template: Social Media Instagram Carousel
+social_media_instagram_carousel:
+  template_id: "social_media_instagram_carousel"
+  name: "Instagram Carousel Generator"
+  category: "social_media"
+  description: "Génère des prompts pour créer des carrousels Instagram engageants"
+  prompt_template: |
+    Create an engaging Instagram carousel post for {product} targeting {target_audience}.
+
+    Slide 1: Hook - Attention-grabbing opening about {product}
+    Slide 2: Problem - Address the audience's key pain point
+    Slide 3: Solution - Introduce {product} as the answer
+    Slide 4: Benefits - List 3 key benefits of {product}
+    Slide 5: CTA - Clear call-to-action to {action_desired}
+
+    Tone: {tone}
+    Style: Visual-first with minimal text per slide
+    Brand voice: {brand_name}
+  parameters:
+    - name: product
+      type: string
+      required: true
+      description: "Nom du produit"
+    - name: target_audience
+      type: string
+      required: true
+      description: "Audience cible"
+    - name: brand_name
+      type: string
+      required: false
+      description: "Nom de la marque"
+    - name: tone
+      type: string
+      required: false
+      enum: ["professional", "casual", "excited", "urgent"]
+      description: "Ton à employer"
+    - name: action_desired
+      type: string
+      required: false
+      description: "Action souhaitée"
+  best_practices:
+    - Use high-quality visuals
+    - Keep text concise (max 20 words per slide)
+    - Include branded hashtag
+    - Add swipe-up CTA indicator
+  use_cases:
+    - E-commerce product launches
+    - Brand awareness campaigns
+    - Product demonstrations
+
+# Template: Email Welcome Sequence
+email_welcome_sequence:
+  template_id: "email_welcome_sequence"
+  name: "Welcome Email Sequence Generator"
+  category: "email_marketing"
+  description: "Génère une séquence d'emails de bienvenue pour onboarding"
+  prompt_template: |
+    Create a 3-email welcome sequence for {product} to engage new {user_type}.
+
+    Email 1 (Day 0): Welcome & First Value
+    Subject: Welcome to {brand_name} - Let's get started!
+    - Greeting and thank you for signing up
+    - Highlight the #1 benefit of {product}
+    - Quick win action they can take in 5 minutes
+    - Friendly, excited tone
+
+    Email 2 (Day 2): Product Tour & Benefits
+    Subject: Discover {product}'s powerful features
+    - Feature walkthrough with 3 key benefits
+    - Social proof (testimonial or user count)
+    - Success story or case study
+    - Educational, helpful tone
+
+    Email 3 (Day 5): Advanced Tips & Community
+    Subject: Pro tips from {product} power users
+    - 3 advanced tips or tricks
+    - Community invitation (forum, group, etc.)
+    - Support resources and help availability
+    - Encouraging, community-focused tone
+
+    Overall tone: {tone}
+    Brand: {brand_name}
+  parameters:
+    - name: product
+      type: string
+      required: true
+    - name: user_type
+      type: string
+      required: true
+    - name: brand_name
+      type: string
+      required: false
+    - name: tone
+      type: string
+      enum: ["professional", "friendly", "enthusiastic"]
+      required: false
+  best_practices:
+    - Keep subject lines under 50 characters
+    - Mobile-responsive design
+    - Clear call-to-action in each email
+    - Personalize with user's name when possible
+    - A/B test subject lines
+  use_cases:
+    - SaaS onboarding
+    - E-commerce welcome sequences
+    - Course introductions
+
+# Template: Product Description E-commerce
+product_description_ecommerce:
+  template_id: "product_description_ecommerce"
+  name: "E-commerce Product Description Generator"
+  category: "product_description"
+  description: "Génère des descriptions de produits optimisées pour E-commerce"
+  prompt_template: |
+    Write a compelling product description for {product} for {sales_channel}.
+
+    Product Details:
+    - {product}
+    - Key features: {key_features}
+    - Target audience: {target_audience}
+    - Price range: {price_range}
+
+    Structure:
+    1. Hook - Grab attention in the first 2 lines
+    2. Problem - Address the customer's need
+    3. Solution - Present the product as the answer
+    4. Benefits - List 3 key benefits with specifics
+    5. Specifications - Technical details ({specs})
+    6. Social Proof - {social_proof}
+    7. Scarcity/Urgency - {urgency_element}
+    8. CTA - Clear call-to-action to {cta}
+
+    SEO Keywords: {seo_keywords}
+    Tone: {tone}
+    Length: {length_constraint}
+  parameters:
+    - name: product
+      type: string
+      required: true
+    - name: sales_channel
+      type: string
+      enum: ["amazon", "shopify", "woocommerce", "custom_site"]
+      required: true
+    - name: key_features
+      type: array
+      required: true
+    - name: target_audience
+      type: string
+      required: true
+    - name: price_range
+      type: string
+      required: false
+    - name: tone
+      type: string
+      enum: ["professional", "friendly", "enthusiastic", "urgent"]
+      required: false
+    - name: length_constraint
+      type: string
+      enum: ["short", "medium", "long"]
+      required: false
+  best_practices:
+    - Include bullet points for readability
+    - Use benefit-oriented language
+    - Include relevant keywords for SEO
+    - Add scarcity/urgency elements when appropriate
+    - Focus on benefits over features
+  use_cases:
+    - Amazon product listings
+    - Shopify product pages
+    - WooCommerce descriptions
+
+# Template: Video Script Product Demo
+video_script_product_demo:
+  template_id: "video_script_product_demo"
+  name: "Product Demo Video Script Generator"
+  category: "video_script"
+  description: "Génère des scripts pour vidéos de démonstration produit"
+  prompt_template: |
+    Create a {duration} second video script for {product} targeting {target_audience}.
+
+    Video Structure ({platform} format - {aspect_ratio}):
+    [0:00-0:03] Hook: {hook_statement}
+    - Visual: {opening_visual}
+    - Audio: "{hook_audio}"
+
+    [0:03-0:10] Problem: Problem Statement
+    - Visual: {problem_visual}
+    - Audio: "{problem_audio}"
+
+    [0:10-0:25] Solution: Product Introduction
+    - Visual: {product_visual}
+    - Audio: "{solution_audio}"
+
+    [0:25-0:40] Features: Key Features
+    - Visual: {features_visual}
+    - Audio: "{features_audio}"
+
+    [0:40-0:50] Social Proof & Results
+    - Visual: {results_visual}
+    - Audio: "{social_proof_audio}"
+
+    [0:50-{duration}] CTA: Call-to-Action
+    - Visual: {cta_visual}
+    - Audio: "{cta_audio}"
+
+    Tone: {tone}
+    Brand guidelines: {brand_guidelines}
+  parameters:
+    - name: product
+      type: string
+      required: true
+    - name: target_audience
+      type: string
+      required: true
+    - name: duration
+      type: integer
+      required: true
+      minimum: 15
+      maximum: 120
+    - name: platform
+      type: string
+      enum: ["tiktok", "instagram", "youtube", "facebook"]
+      required: true
+    - name: tone
+      type: string
+      enum: ["energetic", "professional", "friendly", "authoritative"]
+      required: false
+  best_practices:
+    - Keep sentences under 15 words for readability
+    - Include visual direction in brackets
+    - Time out the script to match natural speech
+    - Include hooks at the start to grab attention
+    - End with clear next steps
+  use_cases:
+    - Product demonstration videos
+    - Social media ads
+    - Landing page videos
+
+# Template: Advertisement Facebook Ads
+advertisement_facebook_ads:
+  template_id: "advertisement_facebook_ads"
+  name: "Facebook Ad Generator"
+  category: "advertisement"
+  description: "Génère des scripts pour publicités Facebook performantes"
+  prompt_template: |
+    Create a high-converting Facebook ad for {product} targeting {target_audience}.
+
+    Ad Format: {ad_format} ({aspect_ratio})
+
+    Headline Options:
+    - Option 1: {headline_1}
+    - Option 2: {headline_2}
+    - Option 3: {headline_3}
+
+    Primary Text:
+    {primary_text}
+
+    Call-to-Action: {cta_button_text}
+
+    Key Elements:
+    - Benefit-focused: {key_benefit}
+    - Urgency: {urgency_element}
+    - Social proof: {social_proof}
+    - Offer: {special_offer}
+
+    Brand: {brand_name}
+    Tone: {tone}
+  parameters:
+    - name: product
+      type: string
+      required: true
+    - name: target_audience
+      type: string
+      required: true
+    - name: ad_format
+      type: string
+      enum: ["image_single", "image_carousel", "video"]
+      required: true
+    - name: headline_1
+      type: string
+      required: true
+    - name: headline_2
+      type: string
+      required: false
+    - name: headline_3
+      type: string
+      required: false
+    - name: primary_text
+      type: string
+      required: true
+    - name: cta_button_text
+      type: string
+      required: true
+  best_practices:
+    - Keep primary text under 125 characters
+    - Use benefit-driven headlines
+    - Include social proof when possible
+    - Test multiple headline variations
+    - Use urgency elements sparingly but effectively
+  use_cases:
+    - Facebook image ads
+    - Facebook carousel ads
+    - Facebook video ads

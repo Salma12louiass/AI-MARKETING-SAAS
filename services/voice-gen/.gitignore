@@ -1,0 +1,10 @@
+# audio outputs
+outputs/
+test_outputs/
+
+# models cache
+tts_cache/
+voice_clones/
+
+# env
+.env

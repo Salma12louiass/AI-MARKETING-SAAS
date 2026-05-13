@@ -1,0 +1,80 @@
+# Docker Compose - Image Generation Service
+# Service isolé avec ses dépendances
+
+version: '3.8'
+
+services:
+  # ============================================
+  # IMAGE GENERATION SERVICE
+  # ============================================
+  image-gen-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-image-gen
+    ports:
+      - "8002:8002"
+    environment:
+      - DEBUG=false
+      - REDIS_URL=redis://redis:6379/1
+    volumes:
+      - ./models:/app/models  # Cache des modèles téléchargés
+      - ./generated_images:/app/generated_images  # Images générées
+      - ./config:/app/config  # Configuration
+    depends_on:
+      - redis
+    networks:
+      - ai-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 16G
+        reservations:
+          cpus: '2'
+          memory: 8G
+
+  # ============================================
+  # REDIS - Cache
+  # ============================================
+  redis:
+    image: redis:7-alpine
+    container_name: ai-redis-image
+    command: redis-server --appendonly yes
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis-data-image:/data
+    networks:
+      - ai-network
+    restart: unless-stopped
+
+  # ============================================
+  # REDIS COMMANDER - Cache GUI
+  # ============================================
+  redis-commander-image:
+    image: rediscommander/redis-commander:latest
+    container_name: ai-redis-commander-image
+    ports:
+      - "8082:8081"
+    environment:
+      - REDIS_HOSTS=redis:6379
+    depends_on:
+      - redis
+    networks:
+      - ai-network
+    restart: unless-stopped
+
+networks:
+  ai-network:
+    driver: bridge
+
+volumes:
+  redis-data-image:

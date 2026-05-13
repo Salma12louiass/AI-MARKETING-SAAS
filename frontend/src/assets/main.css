@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  }
+
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Styles pour le mode sombre */
+.dark {
+  @apply bg-dark-100;
+}
+
+.dark body {
+  @apply bg-dark-100 text-gray-100;
+}
+
+.dark .bg-white {
+  @apply bg-dark-200;
+}
+
+.dark .bg-gray-50 {
+  @apply bg-dark-100;
+}
+
+.dark .bg-gray-100 {
+  @apply bg-dark-300;
+}
+
+.dark .border-gray-200 {
+  @apply border-dark-300;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-gray-700 {
+  @apply text-gray-300;
+}
+
+.dark .text-gray-900 {
+  @apply text-white;
+}
+
+.dark .hover\:bg-gray-50:hover {
+  @apply hover:bg-dark-300;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  @apply hover:bg-dark-300;
+}

@@ -1,0 +1,176 @@
+# AI Models Configuration
+# Centralized configuration for all supported models
+
+models:
+  # Phi-3 Mini - Lightweight, fast, multilingual
+  phi-3-3.8b:
+    provider: huggingface
+    model_id: microsoft/Phi-3-mini-4k-instruct
+    parameters:
+      max_tokens: 2048
+      temperature: 0.7
+      top_p: 0.9
+    requirements:
+      memory: "8GB RAM"
+      cpu_cores: 4
+      gpu_memory: null  # CPU-only for this project
+    languages:
+      - FR  # Français
+      - EN  # English
+      - ES  # Español
+      - DE  # Deutsch
+      - IT  # Italiano
+      - PT  # Português
+      - NL  # Nederlands
+    strengths:
+      - Fast generation
+      - Multilingual support
+      - Good reasoning
+      - Low memory usage
+    use_cases:
+      - Marketing copy
+      - Social media posts
+      - Emails
+      - Product descriptions
+    cost_per_1k_tokens: 0  # Free (local)
+    recommended: true
+
+  # Llama 3 - High quality, creative
+  llama-3-8b:
+    provider: huggingface
+    model_id: meta-llama/Meta-Llama-3-8B-Instruct
+    parameters:
+      max_tokens: 4096
+      temperature: 0.7
+      top_p: 0.9
+    requirements:
+      memory: "16GB RAM"
+      cpu_cores: 8
+      gpu_memory: null
+    languages:
+      - FR
+      - EN
+      - ES
+      - DE
+      - IT
+      - PT
+      - NL
+    strengths:
+      - High quality output
+      - Creative writing
+      - Long context
+      - Coherent long-form
+    use_cases:
+      - Blog articles
+      - Video scripts
+      - Documentation
+      - Long-form content
+    cost_per_1k_tokens: 0  # Free (local)
+    recommended: false  # Not recommended for CPU-only (too slow)
+
+  # Mistral 7B - Balanced
+  mistral-7b:
+    provider: huggingface
+    model_id: mistralai/Mistral-7B-Instruct-v0.2
+    parameters:
+      max_tokens: 2048
+      temperature: 0.7
+      top_p: 0.9
+    requirements:
+      memory: "12GB RAM"
+      cpu_cores: 6
+      gpu_memory: null
+    languages:
+      - FR
+      - EN
+      - ES
+      - DE
+      - IT
+    strengths:
+      - Balanced performance
+      - Good quality
+      - Reasonably fast
+    use_cases:
+      - General purpose
+      - Customer support
+      - Chat assistance
+    cost_per_1k_tokens: 0  # Free (local)
+    recommended: false
+
+# Fallback strategy (automatic fallback chain)
+fallbacks:
+  # If phi-3-3.8b fails, no fallback (it's the lightest)
+  phi-3-3.8b: []
+
+  # If llama-3-8b fails, fallback to phi-3-3.8b
+  llama-3-8b: ["phi-3-3.8b"]
+
+  # If mistral-7b fails, fallback to phi-3-3.8b
+  mistral-7b: ["phi-3-3.8b"]
+
+# Model recommendations by use case
+recommendations:
+  # Quick responses (short text)
+  quick_response:
+    model: phi-3-3.8b
+    reason: "Fastest model, sufficient for marketing copy"
+
+  # High quality (long text, creative)
+  high_quality:
+    model: llama-3-8b
+    reason: "Best quality, coherent long-form content"
+
+  # Multilingual content
+  multilingual:
+    model: phi-3-3.8b
+    reason: "Excellent multilingual support"
+
+  # Social media (short, catchy)
+  social_media:
+    model: phi-3-3.8b
+    reason: "Fast and creative for short posts"
+
+  # Email marketing
+  email_marketing:
+    model: phi-3-3.8b
+    reason: "Good balance of quality and speed"
+
+# Cache configuration
+cache:
+  enabled: true
+  ttl: 3600  # 1 hour in seconds
+  strategy: "exact"  # exact match (can be extended to similarity)
+
+# Performance tuning (CPU-only)
+performance:
+  # Maximum concurrent requests (CPU has limits)
+  max_concurrent_requests: 5
+
+  # Request timeout in seconds
+  request_timeout: 60
+
+  # Maximum number of models to keep in memory
+  model_cache_size: 2
+
+  # Quantization (memory optimization)
+  quantization: 8  # 8-bit quantization (2x memory reduction)
+
+# Language detection
+languages:
+  default: "auto"  # Auto-detect from prompt
+  supported:
+    - fr  # Français
+    - en  # English
+    - es  # Español
+    - de  # Deutsch
+    - it  # Italiano
+    - pt  # Português
+    - nl  # Nederlands
+
+  # Ticket 14
+  #mon-nouveau-modele:
+  #provider: huggingface
+  #model_id: organisation/Nouveau-Modele
+  #parameters:
+    #max_tokens: 2048
+  #languages: ["FR", "EN"]

@@ -1,0 +1,188 @@
+# Configuration des modèles de génération vidéo
+# AI Marketing SaaS - Video Generation Service
+
+models:
+  # Modèles disponibles
+  zeroscope-small:
+    provider: huggingface
+    model_id:cerspense/zeroscope_v2_576w  # Modèle léger et rapide
+    parameters:
+      max_duration: 4  # secondes
+      fps: 8
+      resolution: "576x1024"
+    requirements:
+      memory: "16GB RAM"
+      cpu_cores: 8
+      storage: "10GB"
+    cost_per_generation: 0  # Gratuit (open source)
+    languages:
+      - FR
+      - EN
+      - ES
+      - DE
+      - IT
+    use_cases:
+      - social_media
+      - tiktok
+      - reels
+      - shorts
+    strengths:
+      - "Très rapide (30-60s)"
+      - "Léger en mémoire"
+      - "Qualité décente pour social media"
+    avg_generation_time: "30-60s"
+
+  zeroscope-medium:
+    provider: huggingface
+    model_id: cerspense/zeroscope_v2_XL  # Meilleure qualité
+    parameters:
+      max_duration: 8  # secondes
+      fps: 16
+      resolution: "1024x1024"
+    requirements:
+      memory: "24GB RAM"
+      cpu_cores: 12
+      storage: "20GB"
+    cost_per_generation: 0
+    languages:
+      - FR
+      - EN
+      - ES
+      - DE
+      - IT
+    use_cases:
+      - youtube
+      - product_demos
+      - advertisements
+    strengths:
+      - "Meilleure qualité"
+      - "Vidéos plus longues"
+      - "Résolution supérieure"
+    avg_generation_time: "60-120s"
+
+  modelscope:
+    provider: huggingface
+    model_id: damo-vilab/text-to-video-ms-1.7b  # Modèle cinématique
+    parameters:
+      max_duration: 4
+      fps: 8
+      resolution: "768x768"
+    requirements:
+      memory: "20GB RAM"
+      cpu_cores: 10
+      storage: "15GB"
+    cost_per_generation: 0
+    languages:
+      - ZH  # Chinois (natif)
+      - EN  # Anglais
+    use_cases:
+      - advertisements
+      - artistic_content
+      - cinematic_videos
+    strengths:
+      - "Style cinématique"
+      - "Mouvements fluides"
+      - "Artistique"
+    avg_generation_time: "45-90s"
+
+  animatediff:
+    provider: huggingface
+    model_id: guoyww/animatediff  # Animation style
+    parameters:
+      max_duration: 6
+      fps: 12
+      resolution: "512x512"
+    requirements:
+      memory: "18GB RAM"
+      cpu_cores: 8
+      storage: "12GB"
+    cost_per_generation: 0
+    languages:
+      - FR
+      - EN
+      - ES
+    use_cases:
+      - animated_ads
+      - cartoons
+      - explainer_videos
+    strengths:
+      - "Style animation"
+      - "Créatif"
+      - "Distinctif"
+    avg_generation_time: "40-80s"
+
+# Fallback strategy (si modèle échoue)
+fallbacks:
+  zeroscope-small: []  # Pas de fallback (modèle le plus léger)
+  zeroscope-medium: ["zeroscope-small"]
+  modelscope: ["zeroscope-medium", "zeroscope-small"]
+  animatediff: ["zeroscope-small"]
+
+# Recommandations par cas d'usage
+recommendations:
+  social_media_quick:
+    model: zeroscope-small
+    reason: "Plus rapide, optimal pour TikTok/Reels/Shorts"
+
+  high_quality_demo:
+    model: zeroscope-medium
+    reason: "Meilleure qualité, résolution supérieure"
+
+  cinematic_ad:
+    model: modelscope
+    reason: "Style cinématique professionnel"
+
+  animated_content:
+    model: animatediff
+    reason: "Style animation unique"
+
+# Cache configuration
+cache:
+  enabled: true
+  ttl: 86400  # 24 heures (vidéos = gros fichiers)
+  strategy: "exact_match"  # Cache basé sur match exact du prompt
+
+# Performance settings
+performance:
+  max_concurrent_generations: 2  # CPU-only : très limité pour vidéo
+  request_timeout: 300  # 5 minutes max
+  model_cache_size: 1  # MAX 1 modèle en mémoire (vidéo = très lourd)
+
+# Quality presets
+quality_presets:
+  low:
+    resolution: "480x854"
+    fps: 8
+    duration: 2
+
+  medium:
+    resolution: "720x1280"
+    fps: 12
+    duration: 4
+
+  high:
+    resolution: "1080x1920"
+    fps: 16
+    duration: 6
+
+# Aspect ratio presets
+aspect_ratios:
+  square:
+    ratio: "1:1"
+    resolution: "1080x1080"
+    platforms: ["Instagram Feed", "Facebook"]
+
+  portrait:
+    ratio: "9:16"
+    resolution: "1080x1920"
+    platforms: ["TikTok", "Instagram Reels", "YouTube Shorts"]
+
+  landscape:
+    ratio: "16:9"
+    resolution: "1920x1080"
+    platforms: ["YouTube", "Facebook Video"]
+
+  vertical:
+    ratio: "4:5"
+    resolution: "1080x1350"
+    platforms: ["Instagram Feed"]

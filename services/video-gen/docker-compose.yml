@@ -1,0 +1,43 @@
+# Docker Compose - Video Generation Service
+version: '3.8'
+
+services:
+  video-gen:
+    build: .
+    container_name: video-gen-service
+    ports:
+      - "8003:8003"
+    environment:
+      - ENVIRONMENT=development
+      - DEBUG=true
+      - REDIS_URL=redis://redis:6379/2
+    volumes:
+      - ./models:/app/models
+      - ./output:/app/output
+    depends_on:
+      - redis
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '4'  # CPU-only : limiter les ressources
+          memory: 16G
+        reservations:
+          cpus: '2'
+          memory: 8G
+
+  redis:
+    image: redis:7-alpine
+    container_name: video-gen-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+
+networks:
+  default:
+    name: video-gen-network

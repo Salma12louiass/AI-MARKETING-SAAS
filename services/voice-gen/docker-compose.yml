@@ -1,0 +1,16 @@
+# voice-gen/docker-compose.yml
+version: '3.8'
+
+services:
+  voice-gen:
+    build: .
+    ports:
+      - "8003:8003"
+    environment:
+      - API_VERSION=v1
+      - WHISPER_MODEL=tiny
+    volumes:
+      - ./outputs:/app/outputs
+      - ./uploads:/app/uploads
+      - ./voice_clones:/app/voice_clones
+    restart: unless-stopped

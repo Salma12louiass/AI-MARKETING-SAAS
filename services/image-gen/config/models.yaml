@@ -1,0 +1,85 @@
+models:
+  stable-diffusion-1.5:
+    model_id: runwayml/stable-diffusion-v1-5
+    name: Stable Diffusion 1.5
+    parameters: 860M
+    image_sizes:
+      - 512x512
+      - 768x512
+      - 512x768
+      - 768x768
+    default_size: 768x768
+    strengths:
+      - Fast
+      - Good Quality
+      - Open Source
+    use_cases:
+      - Product Photos
+      - Marketing Visuals
+      - Social Media Posts
+    memory_required: 8GB RAM
+    avg_generation_time: 3-8s
+    languages:
+      - FR
+      - EN
+      - ES
+      - DE
+      - IT
+      - PT
+      - NL
+
+  stable-diffusion-2.1:
+    model_id: stabilityai/stable-diffusion-2-1
+    name: Stable Diffusion 2.1
+    parameters: 890M
+    image_sizes:
+      - 512x512
+      - 768x768
+      - 768x512
+    default_size: 768x768
+    strengths:
+      - Better Quality
+      - Improved Text
+      - Open Source
+    use_cases:
+      - Product Photos
+      - Marketing Visuals
+      - Art Creation
+    memory_required: 8GB RAM
+    avg_generation_time: 4-10s
+    languages:
+      - FR
+      - EN
+      - ES
+      - DE
+      - IT
+      - PT
+      - NL
+
+  sdxl:
+    model_id: stabilityai/stable-diffusion-xl-base-1.0
+    name: SDXL 1.0
+    parameters: 3.5B
+    image_sizes:
+      - 1024x1024
+      - 1152x896
+      - 896x1152
+    default_size: 1024x1024
+    strengths:
+      - High Quality
+      - Detailed
+      - Professional
+    use_cases:
+      - High-End Marketing
+      - Print Materials
+      - Banners
+    memory_required: 16GB RAM
+    avg_generation_time: 8-15s
+    languages:
+      - FR
+      - EN
+      - ES
+      - DE
+      - IT
+      - PT
+      - NL

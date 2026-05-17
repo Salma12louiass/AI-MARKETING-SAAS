@@ -7,10 +7,14 @@ use App\Modules\AI\Controllers\AIController;
 use App\Modules\AI\Controllers\VoiceController;
 use App\Modules\DesignSystems\Controllers\DesignSystemController;
 use App\Modules\CRM\Controllers\CRMController;
+use App\Modules\Dashboard\Controllers\DashboardController;
+use App\Modules\AI\Controllers\VideoController;
 
 // ==================== AUTH ====================
 Route::post('/auth/register', [AuthController::class, 'register']);
 Route::post('/auth/login', [AuthController::class, 'login']);
+Route::get('/video/status/{id}', [VideoController::class, 'getStatus']);
+Route::post('/video/webhook', [VideoController::class, 'webhook']);
 
 // ==================== AUTHENTIFIEES ====================
 Route::middleware('auth:sanctum')->group(function () {
@@ -29,30 +33,34 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/billing/purchase-credits', [BillingController::class, 'purchaseCredits']);
 
     // ==================== VOICE SERVICES ====================
-Route::prefix('voice')->group(function () {
-    Route::get('/voices', [VoiceController::class, 'getVoices']);
-    Route::post('/generate', [VoiceController::class, 'generate']);
-    Route::post('/transcribe', [VoiceController::class, 'transcribe']);
-    Route::post('/clone', [VoiceController::class, 'cloneVoice']);
-    Route::get('/cloned', [VoiceController::class, 'getClonedVoices']);
-    Route::post('/clean', [VoiceController::class, 'cleanAudio']);
-    Route::get('/history', [VoiceController::class, 'getHistory']);
-});
+    Route::prefix('voice')->group(function () {
+        Route::get('/voices', [VoiceController::class, 'getVoices']);
+        Route::post('/generate', [VoiceController::class, 'generate']);
+        Route::post('/transcribe', [VoiceController::class, 'transcribe']);
+        Route::post('/clone', [VoiceController::class, 'cloneVoice']);
+        Route::get('/cloned', [VoiceController::class, 'getClonedVoices']);
+        Route::delete('/cloned/{id}', [VoiceController::class, 'deleteClonedVoice']);
+        Route::post('/clean', [VoiceController::class, 'cleanAudio']);
+        Route::get('/history', [VoiceController::class, 'getHistory']);
+        Route::delete('/history/{id}', [VoiceController::class, 'deleteGeneration']);
+    });
+    // ==================== video ====================
+    Route::prefix('video')->group(function () {
+        Route::get('/models', [VideoController::class, 'getModels']);
+        Route::post('/generate', [VideoController::class, 'generate']);
+        Route::get('/status/{id}', [VideoController::class, 'getStatus']);
+        Route::get('/history', [VideoController::class, 'getHistory']);
+        Route::delete('/{id}', [VideoController::class, 'deleteVideo']);
+    });
+
 
     // ==================== AI SERVICES ====================
+    // AI SERVICES
     Route::prefix('ai')->group(function () {
-        // Text
-        Route::post('/generate/text', [AIController::class, 'generateText']);
-        Route::get('/text/history', [AIController::class, 'getTextHistory']);
-        Route::delete('/text/{id}', [AIController::class, 'deleteText']);
-
         // Image
         Route::post('/generate/image', [AIController::class, 'generateImage']);
         Route::get('/image/history', [AIController::class, 'getImageHistory']);
         Route::delete('/image/{id}', [AIController::class, 'deleteImage']);
-
-        // Status
-        Route::get('/generations/{id}/status', [AIController::class, 'getGenerationStatus']);
     });
 
     // Design Systems
@@ -68,4 +76,17 @@ Route::prefix('voice')->group(function () {
     Route::post('/crm/leads', [CRMController::class, 'createLead']);
     Route::put('/crm/leads/{id}', [CRMController::class, 'updateLead']);
     Route::delete('/crm/leads/{id}', [CRMController::class, 'deleteLead']);
+    //images
+
+    // Dashboard routes
+    Route::prefix('dashboard')->group(function () {
+    Route::get('/stats', [DashboardController::class, 'getStats']);
+    Route::get('/usage-chart', [DashboardController::class, 'getUsageChart']);
+    Route::get('/generation-types', [DashboardController::class, 'getGenerationTypes']);
+    Route::get('/activities', [DashboardController::class, 'getActivities']);
+    Route::get('/activities/{id}', [DashboardController::class, 'getActivityDetails']);
+    Route::delete('/activities/{id}', [DashboardController::class, 'deleteActivity']);
+    Route::get('/monthly-stats', [DashboardController::class, 'getMonthlyStats']);
+});
+
 });

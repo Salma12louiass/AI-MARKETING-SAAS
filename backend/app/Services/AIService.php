@@ -16,10 +16,10 @@ class AIService
     {
         $this->creditService = $creditService;
         $this->serviceUrls = [
-            'text' => config('services.ai.text_gen_url', 'http://localhost:8001'),
-            'image' => config('services.ai.image_gen_url', 'http://localhost:8002'),
+            'text' => config('services.ai.text_gen_url', 'http://localhost:8004'),
+            'image' => config('services.ai.image_gen_url', 'http://localhost:8001'),
             'video' => config('services.ai.video_gen_url', 'http://localhost:8003'),
-            'voice' => config('services.ai.voice_gen_url', 'http://localhost:8004'),
+            'voice' => config('services.ai.voice_gen_url', 'http://localhost:8002'),
             'prompt' => config('services.ai.prompt_gen_url', 'http://localhost:8005'),
         ];
     }

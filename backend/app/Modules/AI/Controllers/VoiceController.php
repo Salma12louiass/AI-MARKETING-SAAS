@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
 
 class VoiceController extends Controller
 {
-    private $voiceGenUrl = 'http://localhost:8003/api/v1';
+    private $voiceGenUrl = 'http://127.0.0.1:8002/api/v1';
 
     /**
      * Récupérer toutes les voix disponibles
@@ -25,34 +25,26 @@ class VoiceController extends Controller
                 $data = $response->json();
                 $voices = [];
 
-                // Voix par défaut
-                if (isset($data['default_voices'])) {
-                    foreach ($data['default_voices'] as $voice) {
+                foreach ($data as $language => $voiceList) {
+                    foreach ($voiceList as $voice) {
                         $voices[] = [
-                            'id' => $voice['name'],
-                            'name' => $this->getVoiceDisplayName($voice['name']),
+                            'id' => $voice['id'],
+                            'name' => $voice['name'],
                             'gender' => $voice['gender'] ?? 'Neutre',
-                            'language' => $this->getVoiceLanguage($voice['name']),
+                            'language' => $language,
                             'type' => 'default'
                         ];
                     }
                 }
 
-                return response()->json(['success' => true, 'voices' => $voices]);
+                return response()->json(['voices' => $voices]);
             }
 
-            // Fallback
-            return response()->json([
-                'success' => true,
-                'voices' => $this->getDefaultVoices()
-            ]);
+            return response()->json(['voices' => $this->getDefaultVoices()]);
 
         } catch (\Exception $e) {
             Log::error('Erreur getVoices: ' . $e->getMessage());
-            return response()->json([
-                'success' => true,
-                'voices' => $this->getDefaultVoices()
-            ]);
+            return response()->json(['voices' => $this->getDefaultVoices()]);
         }
     }
 
@@ -73,25 +65,46 @@ class VoiceController extends Controller
         $cost = 10;
 
         if ($user->credits_balance < $cost) {
-            return response()->json(['success' => false, 'error' => 'Crédits insuffisants'], 402);
+            return response()->json(['error' => 'Crédits insuffisants'], 402);
         }
 
         try {
-            // Appel au service voice-gen
-            $response = Http::timeout(60)->post($this->voiceGenUrl . '/generate', [
+            $voiceId = $request->voice;
+            $voiceType = $request->voice_type;
+
+            // Pour les voix clonées, utiliser le custom_voice_id
+            if ($voiceType === 'cloned') {
+                if ($request->custom_voice_id) {
+                    $voiceId = $request->custom_voice_id;
+                } else {
+                    $clonedVoice = DB::table('cloned_voices')
+                        ->where('user_id', $user->id)
+                        ->where('voice_id', $request->voice)
+                        ->orWhere('id', $request->voice)
+                        ->first();
+
+                    if ($clonedVoice) {
+                        $voiceId = $clonedVoice->voice_id;
+                    }
+                }
+            }
+
+            Log::info('TTS Request - Voice ID: ' . $voiceId . ', Type: ' . $voiceType);
+
+            $response = Http::timeout(300)->post($this->voiceGenUrl . '/generate', [
                 'text' => $request->text,
-                'voice' => $request->voice,
-                'voice_type' => $request->voice_type ?? 'default',
-                'custom_voice_id' => $request->custom_voice_id ?? null
+                'voice' => $voiceId,
+                'voice_type' => $voiceType,
+                'custom_voice_id' => $voiceType === 'cloned' ? $voiceId : null
             ]);
 
             if (!$response->successful()) {
-                return response()->json(['success' => false, 'error' => 'Erreur voice-gen'], 500);
+                Log::error('Voice-gen error: ' . $response->body());
+                return response()->json(['error' => 'Erreur voice-gen: ' . $response->body()], 500);
             }
 
             $audioContent = $response->body();
 
-            // Sauvegarde
             $filename = 'voice_' . time() . '_' . uniqid() . '.mp3';
             $path = storage_path('app/public/voices/' . $filename);
 
@@ -100,23 +113,22 @@ class VoiceController extends Controller
             }
 
             file_put_contents($path, $audioContent);
-            $audioUrl = asset('storage/voices/' . $filename);
+            $audioUrl = Storage::url('voices/' . $filename);
 
-            // Déduire les crédits
             $user->credits_balance -= $cost;
             $user->credits_used += $cost;
             $user->save();
 
-            // Historique
             DB::table('generations')->insert([
                 'user_id' => $user->id,
                 'type' => 'voice',
                 'prompt' => substr($request->text, 0, 200),
                 'content' => $audioUrl,
-                'model' => $request->voice,
+                'model' => $voiceId,
                 'credits_used' => $cost,
                 'status' => 'completed',
-                'created_at' => now()
+                'created_at' => now(),
+                'updated_at' => now()
             ]);
 
             return response()->json([
@@ -127,17 +139,23 @@ class VoiceController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            Log::error('Erreur generate: ' . $e->getMessage());
-            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+            Log::error('Generate error: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
     /**
-     * Transcrire un audio (Speech-to-Text)
+     * Transcription audio (Speech-to-Text)
      */
     public function transcribe(Request $request)
     {
         $user = $request->user();
+
+        if (!$request->hasFile('audio')) {
+            return response()->json(['error' => 'Aucun fichier audio fourni'], 422);
+        }
+
+        $audioFile = $request->file('audio');
 
         $request->validate([
             'audio' => 'required|file|mimes:mp3,wav,m4a,ogg|max:20480'
@@ -146,20 +164,19 @@ class VoiceController extends Controller
         $cost = 5;
 
         if ($user->credits_balance < $cost) {
-            return response()->json(['success' => false, 'error' => 'Crédits insuffisants'], 402);
+            return response()->json(['error' => 'Crédits insuffisants'], 402);
         }
 
         try {
-            $audioFile = $request->file('audio');
+            $fileContent = file_get_contents($audioFile->path());
 
-            $response = Http::timeout(60)->attach(
-                'file',
-                file_get_contents($audioFile->path()),
-                $audioFile->getClientOriginalName()
-            )->post($this->voiceGenUrl . '/transcribe');
+            $response = Http::timeout(60)
+                ->attach('file', $fileContent, $audioFile->getClientOriginalName())
+                ->post($this->voiceGenUrl . '/transcribe');
 
             if (!$response->successful()) {
-                return response()->json(['success' => false, 'error' => 'Erreur transcription'], 500);
+                Log::error('Transcription error: ' . $response->body());
+                return response()->json(['error' => 'Erreur lors de la transcription'], 500);
             }
 
             $result = $response->json();
@@ -172,10 +189,12 @@ class VoiceController extends Controller
             DB::table('generations')->insert([
                 'user_id' => $user->id,
                 'type' => 'transcription',
+                'prompt' => 'Transcription audio',
                 'content' => $transcript,
                 'credits_used' => $cost,
                 'status' => 'completed',
-                'created_at' => now()
+                'created_at' => now(),
+                'updated_at' => now()
             ]);
 
             return response()->json([
@@ -185,8 +204,8 @@ class VoiceController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            Log::error('Erreur transcribe: ' . $e->getMessage());
-            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+            Log::error('Transcribe error: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -197,34 +216,61 @@ class VoiceController extends Controller
     {
         $user = $request->user();
 
+        if (!$request->hasFile('audio')) {
+            return response()->json(['error' => 'Aucun fichier audio fourni'], 422);
+        }
+
+        $audioFile = $request->file('audio');
+        $name = $request->input('name');
+
+        if (!$name) {
+            return response()->json(['error' => 'Nom de voix requis'], 422);
+        }
+
         $request->validate([
-            'audio' => 'required|file|mimes:mp3,wav,m4a|max:15360',
+            'audio' => 'required|file|mimes:mp3,wav,m4a,ogg|max:15360',
             'name' => 'required|string|max:100'
         ]);
 
         $cost = 50;
 
         if ($user->credits_balance < $cost) {
-            return response()->json(['success' => false, 'error' => 'Crédits insuffisants'], 402);
+            return response()->json(['error' => 'Crédits insuffisants'], 402);
         }
 
         try {
-            $audioFile = $request->file('audio');
+            $fileContent = file_get_contents($audioFile->path());
 
-            $response = Http::timeout(120)->attach(
-                'audio_file',
-                file_get_contents($audioFile->path()),
-                $audioFile->getClientOriginalName()
-            )->post($this->voiceGenUrl . '/clone/upload', [
-                'voice_name' => $request->name,
-                'speaker_name' => $user->name ?? 'Utilisateur'
-            ]);
+            // Générer un ID unique pour la voix clonée
+            $voiceId = (string) \Illuminate\Support\Str::uuid();
 
-            if (!$response->successful()) {
-                return response()->json(['success' => false, 'error' => 'Erreur clonage'], 500);
+            // Sauvegarder DIRECTEMENT dans le dossier voice_clones de voice-gen
+            $voiceGenClonesDir = 'C:/Users/r/Desktop/ai-marketing-saas/services/voice-gen/voice_clones';
+
+            if (!file_exists($voiceGenClonesDir)) {
+                mkdir($voiceGenClonesDir, 0755, true);
             }
 
-            $result = $response->json();
+            $extension = $audioFile->getClientOriginalExtension();
+            $allowedExtensions = ['mp3', 'wav', 'm4a', 'ogg'];
+            if (!in_array(strtolower($extension), $allowedExtensions)) {
+                $extension = 'mp3';
+            }
+
+            $voiceFilePath = $voiceGenClonesDir . '/' . $voiceId . '.' . $extension;
+            file_put_contents($voiceFilePath, $fileContent);
+
+            Log::info('Voix clonée sauvegardée dans: ' . $voiceFilePath);
+
+            try {
+                Http::timeout(10)->post($this->voiceGenUrl . '/clone/upload', [
+                    'voice_name' => $name,
+                    'speaker_name' => $user->name ?? 'Utilisateur',
+                    'voice_id' => $voiceId
+                ]);
+            } catch (\Exception $e) {
+                Log::warning('Erreur appel voice-gen: ' . $e->getMessage());
+            }
 
             $user->credits_balance -= $cost;
             $user->credits_used += $cost;
@@ -232,21 +278,34 @@ class VoiceController extends Controller
 
             DB::table('cloned_voices')->insert([
                 'user_id' => $user->id,
-                'name' => $request->name,
-                'voice_id' => $result['voice_id'] ?? uniqid(),
-                'created_at' => now()
+                'name' => $name,
+                'voice_id' => $voiceId,
+                'created_at' => now(),
+                'updated_at' => now()
+            ]);
+
+            // Enregistrer l'activité de clonage dans generations
+            DB::table('generations')->insert([
+                'user_id' => $user->id,
+                'type' => 'clone',
+                'prompt' => 'Clonage vocal: ' . $name,
+                'content' => $voiceId,
+                'credits_used' => $cost,
+                'status' => 'completed',
+                'created_at' => now(),
+                'updated_at' => now()
             ]);
 
             return response()->json([
                 'success' => true,
-                'voice_id' => $result['voice_id'],
+                'voice_id' => $voiceId,
                 'message' => 'Voix clonée avec succès',
                 'credits_remaining' => $user->credits_balance
             ]);
 
         } catch (\Exception $e) {
-            Log::error('Erreur cloneVoice: ' . $e->getMessage());
-            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+            Log::error('Clone error: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -259,9 +318,51 @@ class VoiceController extends Controller
 
         $clonedVoices = DB::table('cloned_voices')
             ->where('user_id', $user->id)
+            ->orderBy('created_at', 'desc')
             ->get();
 
-        return response()->json(['success' => true, 'voices' => $clonedVoices]);
+        return response()->json(['voices' => $clonedVoices]);
+    }
+
+    /**
+     * Supprimer une voix clonée
+     */
+    public function deleteClonedVoice($id, Request $request)
+    {
+        $user = $request->user();
+
+        $clonedVoice = DB::table('cloned_voices')
+            ->where('id', $id)
+            ->where('user_id', $user->id)
+            ->first();
+
+        if (!$clonedVoice) {
+            return response()->json(['error' => 'Voix clonée non trouvée'], 404);
+        }
+
+        try {
+            $voiceGenClonesDir = 'C:/Users/r/Desktop/ai-marketing-saas/services/voice-gen/voice_clones';
+
+            foreach (['.mp3', '.wav', '.ogg', '.m4a'] as $ext) {
+                $filePath = $voiceGenClonesDir . '/' . $clonedVoice->voice_id . $ext;
+                if (file_exists($filePath)) {
+                    unlink($filePath);
+                    Log::info('Fichier supprimé: ' . $filePath);
+                    break;
+                }
+            }
+
+            DB::table('cloned_voices')->where('id', $id)->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Voix clonée supprimée avec succès'
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Erreur suppression: ' . $e->getMessage());
+            return response()->json(['error' => 'Erreur lors de la suppression'], 500);
+        }
     }
 
     /**
@@ -271,27 +372,32 @@ class VoiceController extends Controller
     {
         $user = $request->user();
 
+        if (!$request->hasFile('audio')) {
+            return response()->json(['error' => 'Aucun fichier audio fourni'], 422);
+        }
+
+        $audioFile = $request->file('audio');
+
         $request->validate([
-            'audio' => 'required|file|mimes:mp3,wav|max:20480'
+            'audio' => 'required|file|mimes:mp3,wav,m4a,ogg|max:20480'
         ]);
 
         $cost = 3;
 
         if ($user->credits_balance < $cost) {
-            return response()->json(['success' => false, 'error' => 'Crédits insuffisants'], 402);
+            return response()->json(['error' => 'Crédits insuffisants'], 402);
         }
 
         try {
-            $audioFile = $request->file('audio');
+            $fileContent = file_get_contents($audioFile->path());
 
-            $response = Http::timeout(60)->attach(
-                'file',
-                file_get_contents($audioFile->path()),
-                $audioFile->getClientOriginalName()
-            )->post($this->voiceGenUrl . '/clean');
+            $response = Http::timeout(120)
+                ->attach('file', $fileContent, $audioFile->getClientOriginalName())
+                ->post($this->voiceGenUrl . '/clean');
 
             if (!$response->successful()) {
-                return response()->json(['success' => false, 'error' => 'Erreur nettoyage'], 500);
+                Log::error('Clean error: ' . $response->body());
+                return response()->json(['error' => 'Erreur lors du nettoyage'], 500);
             }
 
             $cleanedAudio = $response->body();
@@ -304,11 +410,23 @@ class VoiceController extends Controller
             }
 
             file_put_contents($path, $cleanedAudio);
-            $audioUrl = asset('storage/cleaned/' . $filename);
+            $audioUrl = Storage::url('cleaned/' . $filename);
 
             $user->credits_balance -= $cost;
             $user->credits_used += $cost;
             $user->save();
+
+            // Enregistrer l'activité de nettoyage dans generations
+            DB::table('generations')->insert([
+                'user_id' => $user->id,
+                'type' => 'clean',
+                'prompt' => 'Nettoyage audio: ' . $audioFile->getClientOriginalName(),
+                'content' => $audioUrl,
+                'credits_used' => $cost,
+                'status' => 'completed',
+                'created_at' => now(),
+                'updated_at' => now()
+            ]);
 
             return response()->json([
                 'success' => true,
@@ -317,8 +435,8 @@ class VoiceController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            Log::error('Erreur cleanAudio: ' . $e->getMessage());
-            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+            Log::error('Clean exception: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -331,14 +449,27 @@ class VoiceController extends Controller
 
         $history = DB::table('generations')
             ->where('user_id', $user->id)
-            ->whereIn('type', ['voice', 'transcription'])
+            ->whereIn('type', ['voice', 'transcription', 'clone', 'clean'])
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return response()->json(['success' => true, 'data' => $history]);
+        return response()->json(['data' => $history]);
     }
 
-    // ==================== MÉTHODES PRIVÉES ====================
+    /**
+     * Supprimer une génération
+     */
+    public function deleteGeneration($id, Request $request)
+    {
+        $user = $request->user();
+
+        $deleted = DB::table('generations')
+            ->where('id', $id)
+            ->where('user_id', $user->id)
+            ->delete();
+
+        return response()->json(['success' => $deleted]);
+    }
 
     private function getDefaultVoices()
     {
@@ -347,39 +478,7 @@ class VoiceController extends Controller
             ['id' => 'fr-FR-HenriNeural', 'name' => 'Henri', 'gender' => 'Homme', 'language' => 'Français', 'type' => 'default'],
             ['id' => 'en-US-JennyNeural', 'name' => 'Jenny', 'gender' => 'Femme', 'language' => 'Anglais', 'type' => 'default'],
             ['id' => 'en-US-GuyNeural', 'name' => 'Guy', 'gender' => 'Homme', 'language' => 'Anglais', 'type' => 'default'],
-            ['id' => 'es-ES-ElviraNeural', 'name' => 'Elvira', 'gender' => 'Femme', 'language' => 'Espagnol', 'type' => 'default'],
-            ['id' => 'de-DE-KatjaNeural', 'name' => 'Katja', 'gender' => 'Femme', 'language' => 'Allemand', 'type' => 'default'],
+            ['id' => 'ar-EG-SalmaNeural', 'name' => 'Salma', 'gender' => 'Femme', 'language' => 'Arabe', 'type' => 'default'],
         ];
-    }
-
-    private function getVoiceDisplayName($voiceId)
-    {
-        $names = [
-            'DeniseNeural' => 'Denise',
-            'HenriNeural' => 'Henri',
-            'JennyNeural' => 'Jenny',
-            'GuyNeural' => 'Guy',
-            'ElviraNeural' => 'Elvira',
-            'KatjaNeural' => 'Katja',
-        ];
-
-        foreach ($names as $key => $name) {
-            if (strpos($voiceId, $key) !== false) {
-                return $name;
-            }
-        }
-        return str_replace('Neural', '', basename($voiceId));
-    }
-
-    private function getVoiceLanguage($voiceId)
-    {
-        if (strpos($voiceId, 'fr-FR') === 0) return 'Français';
-        if (strpos($voiceId, 'en-US') === 0) return 'Anglais (US)';
-        if (strpos($voiceId, 'en-GB') === 0) return 'Anglais (UK)';
-        if (strpos($voiceId, 'es-ES') === 0) return 'Espagnol';
-        if (strpos($voiceId, 'de-DE') === 0) return 'Allemand';
-        if (strpos($voiceId, 'it-IT') === 0) return 'Italien';
-        if (strpos($voiceId, 'ar-EG') === 0) return 'Arabe';
-        return 'Autre';
     }
 }

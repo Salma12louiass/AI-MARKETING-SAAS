@@ -1,38 +1,51 @@
+# ============================================
 # AI Marketing SaaS - Video Generation Service
-# Dependencies Python
+# Dependencies Python - Version STABLE sans conflits
+# ============================================
 
-# FastAPI & Web
+# ---------- FastAPI & Web ----------
 fastapi==0.104.1
 uvicorn[standard]==0.24.0
 pydantic==2.5.0
 pydantic-settings==2.1.0
 python-multipart==0.0.6
 
-# AI/ML
+# ---------- AI/ML (Core) ----------
+# PyTorch - Version CPU uniquement (recommandé pour développement)
+# Pour GPU CUDA 11.8: torch==2.1.0 --index-url https://download.pytorch.org/whl/cu118
 torch==2.1.0
+torchvision==0.16.0
+
+# HuggingFace Ecosystem - Versions compatibles
 transformers==4.35.2
 diffusers==0.24.0
 accelerate==0.25.0
-xformers==0.0.23.post1  # Optimisation CPU/GPU
+safetensors==0.4.0
 
-# Video Processing
+# ---------- Video Processing ----------
 opencv-python==4.8.1.78
 moviepy==1.0.3
 pillow==10.1.0
+imageio==2.31.6
+imageio-ffmpeg==0.4.9
 
-# Cache & Storage
+# ---------- Cache & Storage ----------
 redis==5.0.1
-pyarrow==14.0.1
 
-# Utilities
+# ---------- Language Detection ----------
+langdetect==1.0.9
+
+# ---------- Utilities ----------
 python-dotenv==1.0.0
 httpx==0.25.2
 aiofiles==23.2.1
+numpy==1.24.3
+tqdm==4.66.1
 
-# Monitoring (optional)
+# ---------- Monitoring (optionnel) ----------
 prometheus-client==0.19.0
 
-# Development
+# ---------- Development & Testing ----------
 pytest==7.4.3
 pytest-asyncio==0.21.1
 black==23.12.0

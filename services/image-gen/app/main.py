@@ -1,6 +1,5 @@
 """
-FastAPI Application - Image Generation Service
-Point d'entrée principal de l'application
+FastAPI Application - Image Generation Service (ULTRA FAST)
 """
 
 import os
@@ -28,15 +27,10 @@ logger = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Lifecycle de l'application
-
-    Gère le démarrage et l'arrêt proprement
-    """
+    """Lifecycle de l'application"""
     # Startup
-    logger.info("Starting Image Generation Service", extra={
-        "version": "1.0.0",
-        "environment": os.getenv("ENVIRONMENT", "development")
-    })
+    logger.info("Starting Image Generation Service (ULTRA FAST MODE)")
+    logger.info(f"Version: 1.0.0, Environment: {os.getenv('ENVIRONMENT', 'development')}")
 
     yield
 
@@ -47,7 +41,7 @@ async def lifespan(app: FastAPI):
 # Créer l'application FastAPI
 app = FastAPI(
     title="Image Generation Service",
-    description="Service IA de génération d'images optimisé pour CPU avec modèles open source",
+    description="Service IA de génération d'images ULTRA RAPIDE (15-30 secondes max)",
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
@@ -57,7 +51,7 @@ app = FastAPI(
 # Middleware CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # À configurer selon l'environnement
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -78,6 +72,7 @@ async def root():
         "service": "Image Generation Service",
         "version": "1.0.0",
         "status": "running",
+        "mode": "ULTRA FAST",
         "documentation": "/docs"
     }
 
@@ -86,25 +81,3 @@ async def root():
 async def health():
     """Health check simple"""
     return {"status": "healthy"}
-
-
-@app.on_event("startup")
-async def preload_model():
-    """Préchauffe le modèle au démarrage"""
-    from app.providers.huggingface_provider import HuggingFaceProvider
-    provider = HuggingFaceProvider()
-    await provider.initialize()
-    # Force le chargement du modèle
-    await provider.generate("test", "stable-diffusion-1.5", num_inference_steps=1)
-    logger.info("✅ Modèle préchargé et prêt !")
-
-if __name__ == "__main__":
-    import uvicorn
-
-    uvicorn.run(
-        "app.main:app",
-        host="0.0.0.0",
-        port=8002,
-        reload=True,
-        log_level=LOG_LEVEL.lower()
-    )

@@ -4,7 +4,7 @@ Modèles de validation des réponses de l'API
 """
 
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from datetime import datetime
 
 
@@ -43,7 +43,9 @@ class VideoGenerationResponse(BaseModel):
                 "resolution": "576x1024",
                 "size_mb": 12.5,
                 "generation_time_ms": 45000,
-                "cache_hit": false
+                "cache_hit": False,
+                "metadata": {},
+                "created_at": "2024-01-01T00:00:00"
             }
         }
 
@@ -57,8 +59,8 @@ class VideoInfo(BaseModel):
     resolution: str = Field(..., description="Résolution supportée")
     memory_required: str = Field(..., description="Mémoire requise")
     avg_generation_time: str = Field(..., description="Temps moyen de génération")
-    strengths: list[str] = Field(..., description="Points forts du modèle")
-    use_cases: list[str] = Field(..., description="Cas d'usage recommandés")
+    strengths: List[str] = Field(..., description="Points forts du modèle")
+    use_cases: List[str] = Field(..., description="Cas d'usage recommandés")
 
 
 class ModelsListResponse(BaseModel):
@@ -76,7 +78,7 @@ class HealthResponse(BaseModel):
     service: str = Field(default="video-generation", description="Nom du service")
     version: str = Field(..., description="Version du service")
 
-    models_loaded: list[str] = Field(default_factory=list, description="Modèles chargés en mémoire")
+    models_loaded: List[str] = Field(default_factory=list, description="Modèles chargés en mémoire")
     cache_status: str = Field(default="unknown", description="Statut du cache Redis")
 
     uptime_seconds: float = Field(..., description="Temps depuis démarrage (secondes)")

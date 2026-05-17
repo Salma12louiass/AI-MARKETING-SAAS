@@ -1,7 +1,9 @@
+// frontend/src/services/aiService.js (version complète)
+
 import api from './api'
 
 export default {
-  // === TEXT GENERATION ===
+  // ==================== TEXT GENERATION ====================
   async generateText(params) {
     const response = await api.post('/ai/generate/text', {
       topic: params.topic,
@@ -18,20 +20,31 @@ export default {
     return response.data
   },
 
-  // === IMAGE GENERATION ===
-  async generateImage(params) {
-    const response = await api.post('/ai/generate/image', {
-      prompt: params.prompt,
-      style: params.style,
-      quality: params.quality,
-      size: params.size,
-      count: params.count || 1
-    })
+  async deleteText(id) {
+    const response = await api.delete(`/ai/text/${id}`)
     return response.data
   },
 
-  async getImageHistory(page = 1) {
-    const response = await api.get('/ai/image/history', { params: { page } })
+  // ==================== IMAGE GENERATION ====================
+async generateImage(params) {
+    // Normalisation des paramètres
+    const payload = {
+      prompt: params.prompt,
+      style: params.style || 'realistic',
+      quality: params.quality || 'standard',
+      size: this.getSizeFromParams(params.size, params.aspectRatio),
+      count: params.count || 1,
+      language: params.language || 'auto'
+    }
+
+    const response = await api.post('/ai/generate/image', payload)
+    return response.data
+  },
+
+  async getImageHistory(page = 1, perPage = 15) {
+    const response = await api.get('/ai/image/history', {
+      params: { page, per_page: perPage }
+    })
     return response.data
   },
 
@@ -40,24 +53,46 @@ export default {
     return response.data
   },
 
-  // === VIDEO GENERATION ===
+  // ==================== VIDEO GENERATION ====================
+  async getVideoModels() {
+    const response = await api.get('/video/models')
+    return response.data
+  },
+
   async generateVideo(params) {
-    const response = await api.post('/ai/generate/video', {
-      script: params.script,
-      style: params.style,
-      duration: params.duration,
-      music: params.music,
-      voiceover: params.voiceover
+    const response = await api.post('/video/generate', {
+      prompt: params.prompt,
+      model: params.model || 'marketing',
+      duration: params.duration || 15,
+      fps: params.fps || 24,
+      aspect_ratio: params.aspectRatio || '9:16',
+      style: params.style || 'realistic',
+      negative_prompt: params.negativePrompt || null
     })
     return response.data
   },
 
   async getVideoHistory(page = 1) {
-    const response = await api.get('/ai/video/history', { params: { page } })
+    const response = await api.get('/video/history', { params: { page } })
     return response.data
   },
 
-  // === VOICE GENERATION ===
+  async getVideoStatus(id) {
+    const response = await api.get(`/video/status/${id}`)
+    return response.data
+  },
+
+  async deleteVideo(id) {
+    const response = await api.delete(`/video/${id}`)
+    return response.data
+  },
+
+  // ==================== VOICE GENERATION ====================
+  async getVoices() {
+    const response = await api.get('/voice/voices')
+    return response.data
+  },
+
   async generateVoice(params) {
     const response = await api.post('/voice/generate', {
       text: params.text,
@@ -68,16 +103,10 @@ export default {
     return response.data
   },
 
-  async getVoices() {
-    const response = await api.get('/voice/voices')
-    return response.data
-  },
-
-  // CORRECTION ICI : /voice/clone au lieu de /ai/voice/clone
-  async cloneVoice(audioFile, voiceName) {
+  async cloneVoice(audioFile, name) {
     const formData = new FormData()
     formData.append('audio', audioFile)
-    formData.append('name', voiceName)
+    formData.append('name', name)
     const response = await api.post('/voice/clone', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
@@ -86,6 +115,11 @@ export default {
 
   async getClonedVoices() {
     const response = await api.get('/voice/cloned')
+    return response.data
+  },
+
+  async deleteClonedVoice(id) {
+    const response = await api.delete(`/voice/cloned/${id}`)
     return response.data
   },
 
@@ -112,8 +146,35 @@ export default {
     return response.data
   },
 
+  async deleteVoiceGeneration(id) {
+    const response = await api.delete(`/voice/history/${id}`)
+    return response.data
+  },
+
+  // ==================== GENERATION STATUS ====================
   async getGenerationStatus(id) {
     const response = await api.get(`/ai/generations/${id}/status`)
     return response.data
+  },
+
+  // ==================== Helper Methods ====================
+  getSizeFromDimensions(size, aspectRatio) {
+    // Mapping des tailles
+    const sizeMap = {
+      '1024x1024': '1024x1024',
+      '1024x768': '1024x768',
+      '768x1024': '768x1024',
+      'square': '1024x1024',
+      'landscape': '1024x768',
+      'portrait': '768x1024'
+    }
+
+    if (sizeMap[size]) return sizeMap[size]
+    if (aspectRatio === '16:9') return '1024x576'
+    if (aspectRatio === '9:16') return '576x1024'
+    if (aspectRatio === '4:3') return '1024x768'
+    if (aspectRatio === '1:1') return '1024x1024'
+
+    return '768x768'
   }
 }

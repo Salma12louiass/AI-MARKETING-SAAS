@@ -1,0 +1,634 @@
+2026-04-18 21:23:43 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:23:43 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:35:15 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:35:15 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:35:15 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 21:35:15 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 21:35:15 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 21:35:15 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 21:35:15 | INFO     | DF | Running on device cpu
+2026-04-18 21:35:15 | INFO     | DF | Model loaded
+2026-04-18 21:41:03 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:41:03 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:41:03 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 21:41:03 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 21:41:03 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 21:41:03 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 21:41:03 | INFO     | DF | Running on device cpu
+2026-04-18 21:41:03 | INFO     | DF | Model loaded
+2026-04-18 21:44:11 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:44:11 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:44:12 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 21:44:12 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 21:44:12 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 21:44:12 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 21:44:12 | INFO     | DF | Running on device cpu
+2026-04-18 21:44:12 | INFO     | DF | Model loaded
+2026-04-18 21:47:06 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:47:06 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:47:07 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 21:47:07 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 21:47:07 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 21:47:07 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 21:47:07 | INFO     | DF | Running on device cpu
+2026-04-18 21:47:07 | INFO     | DF | Model loaded
+2026-04-18 21:48:23 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:48:23 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:48:23 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 21:48:23 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 21:48:23 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 21:48:24 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 21:48:24 | INFO     | DF | Running on device cpu
+2026-04-18 21:48:24 | INFO     | DF | Model loaded
+2026-04-18 21:49:36 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:49:36 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:49:36 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 21:49:36 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 21:49:36 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 21:49:36 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 21:49:36 | INFO     | DF | Running on device cpu
+2026-04-18 21:49:36 | INFO     | DF | Model loaded
+2026-04-18 21:51:02 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:51:02 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:51:02 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 21:51:02 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 21:51:02 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 21:51:02 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 21:51:02 | INFO     | DF | Running on device cpu
+2026-04-18 21:51:02 | INFO     | DF | Model loaded
+2026-04-18 21:57:30 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 21:57:30 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 21:57:31 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 21:57:31 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 21:57:31 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 21:57:31 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 21:57:31 | INFO     | DF | Running on device cpu
+2026-04-18 21:57:31 | INFO     | DF | Model loaded
+2026-04-18 22:01:22 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 22:01:22 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 22:01:22 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 22:01:22 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 22:01:22 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 22:01:22 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 22:01:22 | INFO     | DF | Running on device cpu
+2026-04-18 22:01:22 | INFO     | DF | Model loaded
+2026-04-18 22:04:24 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 22:04:24 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 22:04:24 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 22:04:24 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 22:04:24 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 22:04:24 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 22:04:24 | INFO     | DF | Running on device cpu
+2026-04-18 22:04:24 | INFO     | DF | Model loaded
+2026-04-18 22:06:58 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 22:06:58 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 22:06:59 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 22:06:59 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 22:06:59 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 22:06:59 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 22:06:59 | INFO     | DF | Running on device cpu
+2026-04-18 22:06:59 | INFO     | DF | Model loaded
+2026-04-18 22:10:46 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 22:10:46 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 22:10:46 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 22:10:46 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 22:10:47 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 22:10:47 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 22:10:47 | INFO     | DF | Running on device cpu
+2026-04-18 22:10:47 | INFO     | DF | Model loaded
+2026-04-18 22:11:45 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 22:11:45 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 22:11:45 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 22:11:45 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 22:11:45 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 22:11:45 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 22:11:45 | INFO     | DF | Running on device cpu
+2026-04-18 22:11:45 | INFO     | DF | Model loaded
+2026-04-18 22:13:32 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 22:13:32 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 22:13:32 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 22:13:32 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 22:13:32 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 22:13:32 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 22:13:32 | INFO     | DF | Running on device cpu
+2026-04-18 22:13:32 | INFO     | DF | Model loaded
+2026-04-18 22:15:44 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 22:15:44 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 22:15:45 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 22:15:45 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 22:15:45 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 22:15:45 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 22:15:45 | INFO     | DF | Running on device cpu
+2026-04-18 22:15:45 | INFO     | DF | Model loaded
+2026-04-18 22:20:21 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-18 22:20:21 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-18 22:20:21 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-18 22:20:21 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-18 22:20:21 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-18 22:20:22 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-18 22:20:22 | INFO     | DF | Running on device cpu
+2026-04-18 22:20:22 | INFO     | DF | Model loaded
+2026-04-19 09:30:36 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-19 09:30:36 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-19 09:30:36 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-19 09:30:36 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-19 09:30:36 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-19 09:30:36 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-19 09:30:36 | INFO     | DF | Running on device cpu
+2026-04-19 09:30:36 | INFO     | DF | Model loaded
+2026-04-19 09:49:24 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-19 09:49:24 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-19 09:49:24 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-19 09:49:24 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-19 09:49:24 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-19 09:49:24 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-19 09:49:25 | INFO     | DF | Running on device cpu
+2026-04-19 09:49:25 | INFO     | DF | Model loaded
+2026-04-19 09:51:22 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-19 09:51:22 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-19 09:51:23 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-19 09:51:23 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-19 09:51:23 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-19 09:51:23 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-19 09:51:23 | INFO     | DF | Running on device cpu
+2026-04-19 09:51:23 | INFO     | DF | Model loaded
+2026-04-19 09:55:12 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-19 09:55:12 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-19 09:55:13 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-19 09:55:13 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-19 09:55:13 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-19 09:55:13 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-19 09:55:13 | INFO     | DF | Running on device cpu
+2026-04-19 09:55:13 | INFO     | DF | Model loaded
+2026-04-20 18:27:58 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-20 18:27:58 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-20 18:27:58 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-20 18:27:58 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-20 18:27:58 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-20 18:27:58 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-20 18:27:59 | INFO     | DF | Running on device cpu
+2026-04-20 18:27:59 | INFO     | DF | Model loaded
+2026-04-21 12:53:56 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-21 12:53:56 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-21 12:53:57 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-21 12:53:57 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-21 12:53:57 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-21 12:53:57 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-21 12:53:58 | INFO     | DF | Running on device cpu
+2026-04-21 12:53:58 | INFO     | DF | Model loaded
+2026-04-21 13:57:52 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-21 13:57:52 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-21 13:57:52 | INFO     | DF | Git commit: e6c71e6, branch: main
+2026-04-21 13:57:52 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-21 13:57:52 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-21 13:57:52 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-21 13:57:53 | INFO     | DF | Running on device cpu
+2026-04-21 13:57:53 | INFO     | DF | Model loaded
+2026-04-23 20:43:47 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-23 20:43:47 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-23 20:43:48 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-23 20:43:48 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-23 20:43:48 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-23 20:43:48 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-23 20:43:48 | INFO     | DF | Running on device cpu
+2026-04-23 20:43:48 | INFO     | DF | Model loaded
+2026-04-23 22:16:57 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-23 22:16:57 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-23 22:16:57 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-23 22:16:57 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-23 22:16:57 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-23 22:16:57 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-23 22:16:58 | INFO     | DF | Running on device cpu
+2026-04-23 22:16:58 | INFO     | DF | Model loaded
+2026-04-24 13:52:21 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-24 13:52:21 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-24 13:52:21 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-24 13:52:21 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-24 13:52:21 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-24 13:52:22 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-24 13:52:22 | INFO     | DF | Running on device cpu
+2026-04-24 13:52:22 | INFO     | DF | Model loaded
+2026-04-24 22:47:23 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-24 22:47:23 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-24 22:47:23 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-24 22:47:23 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-24 22:47:23 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-24 22:47:23 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-24 22:47:24 | INFO     | DF | Running on device cpu
+2026-04-24 22:47:24 | INFO     | DF | Model loaded
+2026-04-24 23:02:12 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-24 23:02:12 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-24 23:02:12 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-24 23:02:12 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-24 23:02:12 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-24 23:02:13 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-24 23:02:13 | INFO     | DF | Running on device cpu
+2026-04-24 23:02:13 | INFO     | DF | Model loaded
+2026-04-24 23:12:16 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-24 23:12:16 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-24 23:12:16 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-24 23:12:16 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-24 23:12:16 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-24 23:12:16 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-24 23:12:17 | INFO     | DF | Running on device cpu
+2026-04-24 23:12:17 | INFO     | DF | Model loaded
+2026-04-24 23:21:23 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-24 23:21:23 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-24 23:21:23 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-24 23:21:23 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-24 23:21:23 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-24 23:21:24 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-24 23:21:24 | INFO     | DF | Running on device cpu
+2026-04-24 23:21:24 | INFO     | DF | Model loaded
+2026-04-24 23:33:27 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-24 23:33:27 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-24 23:33:27 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-24 23:33:27 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-24 23:33:27 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-24 23:33:27 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-24 23:33:28 | INFO     | DF | Running on device cpu
+2026-04-24 23:33:28 | INFO     | DF | Model loaded
+2026-04-25 20:44:32 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-25 20:44:32 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-25 20:44:32 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-25 20:44:32 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-25 20:44:32 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-25 20:44:32 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-25 20:44:32 | INFO     | DF | Running on device cpu
+2026-04-25 20:44:32 | INFO     | DF | Model loaded
+2026-04-25 21:16:45 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-25 21:16:45 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-25 21:16:46 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-25 21:16:46 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-25 21:16:46 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-25 21:16:46 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-25 21:16:46 | INFO     | DF | Running on device cpu
+2026-04-25 21:16:46 | INFO     | DF | Model loaded
+2026-04-26 14:20:45 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-26 14:20:45 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-26 14:20:46 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-26 14:20:46 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-26 14:20:46 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-26 14:20:46 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-26 14:20:46 | INFO     | DF | Running on device cpu
+2026-04-26 14:20:46 | INFO     | DF | Model loaded
+2026-04-27 11:40:31 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-04-27 11:40:31 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-04-27 11:40:32 | INFO     | DF | Git commit: d08b020, branch: main
+2026-04-27 11:40:32 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-04-27 11:40:32 | INFO     | DF | Initializing model `deepfilternet3`
+2026-04-27 11:40:32 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-04-27 11:40:32 | INFO     | DF | Running on device cpu
+2026-04-27 11:40:32 | INFO     | DF | Model loaded
+2026-05-02 13:47:04 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-02 13:47:04 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-02 13:47:04 | INFO     | DF | Git commit: d08b020, branch: main
+2026-05-02 13:47:04 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-02 13:47:04 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-02 13:47:05 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-02 13:47:05 | INFO     | DF | Running on device cpu
+2026-05-02 13:47:05 | INFO     | DF | Model loaded
+2026-05-03 13:41:57 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-03 13:41:57 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-03 13:41:57 | INFO     | DF | Git commit: ecffd58, branch: feature/salma-image-service
+2026-05-03 13:41:57 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-03 13:41:58 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-03 13:41:58 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-03 13:41:58 | INFO     | DF | Running on device cpu
+2026-05-03 13:41:58 | INFO     | DF | Model loaded
+2026-05-03 14:37:16 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-03 14:37:16 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-03 14:37:16 | INFO     | DF | Git commit: ecffd58, branch: feature/salma-image-service
+2026-05-03 14:37:16 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-03 14:37:16 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-03 14:37:16 | INFO     | DF | Found checkpoint models/DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-03 14:37:16 | INFO     | DF | Running on device cpu
+2026-05-03 14:37:16 | INFO     | DF | Model loaded
+2026-05-03 15:07:12 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-03 15:07:12 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-03 15:07:12 | INFO     | DF | Git commit: ecffd58, branch: feature/salma-image-service
+2026-05-03 15:07:12 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-03 15:07:12 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-03 15:07:12 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas-services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-03 15:07:12 | INFO     | DF | Running on device cpu
+2026-05-03 15:07:12 | INFO     | DF | Model loaded
+2026-05-03 15:13:00 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-03 15:13:00 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-03 15:13:01 | INFO     | DF | Git commit: ecffd58, branch: feature/salma-image-service
+2026-05-03 15:13:01 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-03 15:13:01 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-03 15:13:01 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas-services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-03 15:13:01 | INFO     | DF | Running on device cpu
+2026-05-03 15:13:01 | INFO     | DF | Model loaded
+2026-05-03 15:17:10 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-03 15:17:10 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-03 15:17:10 | INFO     | DF | Git commit: ecffd58, branch: feature/salma-image-service
+2026-05-03 15:17:10 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-03 15:17:10 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-03 15:17:10 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas-services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-03 15:17:10 | INFO     | DF | Running on device cpu
+2026-05-03 15:17:10 | INFO     | DF | Model loaded
+2026-05-07 19:19:17 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-07 19:19:17 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-07 19:19:17 | INFO     | DF | Git commit: c07893a, branch: feature/salma-voice-gen
+2026-05-07 19:19:17 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-07 19:19:17 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-07 19:19:17 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas-services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-07 19:19:17 | INFO     | DF | Running on device cpu
+2026-05-07 19:19:17 | INFO     | DF | Model loaded
+2026-05-13 23:05:52 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-13 23:05:52 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-13 23:05:52 | INFO     | DF | Git commit: c07893a, branch: feature/salma-voice-gen
+2026-05-13 23:05:52 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-13 23:05:52 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-13 23:05:52 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-13 23:05:52 | INFO     | DF | Running on device cpu
+2026-05-13 23:05:52 | INFO     | DF | Model loaded
+2026-05-13 23:26:03 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-13 23:26:03 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-13 23:26:03 | INFO     | DF | Git commit: c07893a, branch: feature/salma-voice-gen
+2026-05-13 23:26:03 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-13 23:26:03 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-13 23:26:03 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-13 23:26:03 | INFO     | DF | Running on device cpu
+2026-05-13 23:26:03 | INFO     | DF | Model loaded
+2026-05-13 23:36:26 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-13 23:36:26 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-13 23:36:26 | INFO     | DF | Git commit: c07893a, branch: feature/salma-voice-gen
+2026-05-13 23:36:26 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-13 23:36:26 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-13 23:36:26 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-13 23:36:26 | INFO     | DF | Running on device cpu
+2026-05-13 23:36:26 | INFO     | DF | Model loaded
+2026-05-14 00:06:02 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 00:06:02 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 00:06:02 | INFO     | DF | Git commit: c07893a, branch: feature/salma-voice-gen
+2026-05-14 00:06:02 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 00:06:02 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 00:06:02 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 00:06:03 | INFO     | DF | Running on device cpu
+2026-05-14 00:06:03 | INFO     | DF | Model loaded
+2026-05-14 00:12:20 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 00:12:20 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 00:12:20 | INFO     | DF | Git commit: c07893a, branch: feature/salma-voice-gen
+2026-05-14 00:12:20 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 00:12:20 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 00:12:20 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 00:12:20 | INFO     | DF | Running on device cpu
+2026-05-14 00:12:20 | INFO     | DF | Model loaded
+2026-05-14 00:22:51 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 00:22:51 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 00:22:51 | INFO     | DF | Git commit: c07893a, branch: feature/salma-voice-gen
+2026-05-14 00:22:51 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 00:22:51 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 00:22:51 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 00:22:51 | INFO     | DF | Running on device cpu
+2026-05-14 00:22:51 | INFO     | DF | Model loaded
+2026-05-14 11:48:10 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 11:48:10 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 11:48:10 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 11:48:10 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 11:48:10 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 11:48:10 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 11:48:10 | INFO     | DF | Running on device cpu
+2026-05-14 11:48:10 | INFO     | DF | Model loaded
+2026-05-14 12:07:21 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 12:07:21 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 12:07:21 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 12:07:21 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 12:07:21 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 12:07:21 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 12:07:21 | INFO     | DF | Running on device cpu
+2026-05-14 12:07:21 | INFO     | DF | Model loaded
+2026-05-14 13:02:19 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 13:02:19 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 13:02:19 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 13:02:19 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 13:02:19 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 13:02:19 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 13:02:19 | INFO     | DF | Running on device cpu
+2026-05-14 13:02:19 | INFO     | DF | Model loaded
+2026-05-14 13:18:24 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 13:18:24 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 13:18:24 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 13:18:24 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 13:18:24 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 13:18:24 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 13:18:24 | INFO     | DF | Running on device cpu
+2026-05-14 13:18:24 | INFO     | DF | Model loaded
+2026-05-14 15:27:11 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 15:27:11 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 15:27:11 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 15:27:11 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 15:27:11 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 15:27:11 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 15:27:11 | INFO     | DF | Running on device cpu
+2026-05-14 15:27:11 | INFO     | DF | Model loaded
+2026-05-14 16:00:15 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 16:00:15 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 16:00:15 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 16:00:15 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 16:00:15 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 16:00:15 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 16:00:15 | INFO     | DF | Running on device cpu
+2026-05-14 16:00:15 | INFO     | DF | Model loaded
+2026-05-14 16:11:02 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 16:11:02 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 16:11:02 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 16:11:02 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 16:11:02 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 16:11:02 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 16:11:03 | INFO     | DF | Running on device cpu
+2026-05-14 16:11:03 | INFO     | DF | Model loaded
+2026-05-14 20:20:10 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 20:20:10 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 20:20:10 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 20:20:10 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 20:20:10 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 20:20:10 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 20:20:11 | INFO     | DF | Running on device cpu
+2026-05-14 20:20:11 | INFO     | DF | Model loaded
+2026-05-14 20:49:26 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 20:49:26 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 20:49:27 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 20:49:27 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 20:49:27 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 20:49:27 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 20:49:27 | INFO     | DF | Running on device cpu
+2026-05-14 20:49:27 | INFO     | DF | Model loaded
+2026-05-14 21:55:59 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-14 21:55:59 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-14 21:55:59 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-14 21:55:59 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-14 21:55:59 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-14 21:56:00 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-14 21:56:00 | INFO     | DF | Running on device cpu
+2026-05-14 21:56:00 | INFO     | DF | Model loaded
+2026-05-15 12:08:53 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-15 12:08:53 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-15 12:08:54 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-15 12:08:54 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-15 12:08:54 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-15 12:08:54 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-15 12:08:54 | INFO     | DF | Running on device cpu
+2026-05-15 12:08:54 | INFO     | DF | Model loaded
+2026-05-15 21:02:38 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-15 21:02:38 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-15 21:02:39 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-15 21:02:39 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-15 21:02:39 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-15 21:02:39 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-15 21:02:39 | INFO     | DF | Running on device cpu
+2026-05-15 21:02:39 | INFO     | DF | Model loaded
+2026-05-15 21:31:51 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-15 21:31:51 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-15 21:31:51 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-15 21:31:51 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-15 21:31:51 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-15 21:31:51 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-15 21:31:51 | INFO     | DF | Running on device cpu
+2026-05-15 21:31:51 | INFO     | DF | Model loaded
+2026-05-16 00:19:53 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 00:19:53 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 00:19:54 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 00:19:54 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 00:19:54 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 00:19:54 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 00:19:54 | INFO     | DF | Running on device cpu
+2026-05-16 00:19:54 | INFO     | DF | Model loaded
+2026-05-16 00:22:36 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 00:22:36 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 00:22:36 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 00:22:36 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 00:22:36 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 00:22:36 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 00:22:37 | INFO     | DF | Running on device cpu
+2026-05-16 00:22:37 | INFO     | DF | Model loaded
+2026-05-16 00:24:20 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 00:24:20 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 00:24:20 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 00:24:20 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 00:24:20 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 00:24:20 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 00:24:20 | INFO     | DF | Running on device cpu
+2026-05-16 00:24:20 | INFO     | DF | Model loaded
+2026-05-16 12:59:24 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 12:59:24 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 12:59:24 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 12:59:24 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 12:59:24 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 12:59:24 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 12:59:24 | INFO     | DF | Running on device cpu
+2026-05-16 12:59:24 | INFO     | DF | Model loaded
+2026-05-16 12:59:37 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 12:59:37 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 12:59:37 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 12:59:37 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 12:59:37 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 12:59:37 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 12:59:37 | INFO     | DF | Running on device cpu
+2026-05-16 12:59:37 | INFO     | DF | Model loaded
+2026-05-16 13:24:37 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 13:24:37 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 13:24:37 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 13:24:37 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 13:24:37 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 13:24:37 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 13:24:37 | INFO     | DF | Running on device cpu
+2026-05-16 13:24:37 | INFO     | DF | Model loaded
+2026-05-16 13:25:44 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 13:25:44 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 13:25:44 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 13:25:44 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 13:25:44 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 13:25:44 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 13:25:44 | INFO     | DF | Running on device cpu
+2026-05-16 13:25:44 | INFO     | DF | Model loaded
+2026-05-16 13:32:35 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 13:32:35 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 13:32:35 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 13:32:35 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 13:32:35 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 13:32:35 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 13:32:36 | INFO     | DF | Running on device cpu
+2026-05-16 13:32:36 | INFO     | DF | Model loaded
+2026-05-16 13:44:17 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 13:44:17 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 13:44:17 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 13:44:17 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 13:44:18 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 13:44:18 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 13:44:18 | INFO     | DF | Running on device cpu
+2026-05-16 13:44:18 | INFO     | DF | Model loaded
+2026-05-16 16:34:45 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 16:34:45 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 16:34:45 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 16:34:45 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 16:34:45 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 16:34:45 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 16:34:45 | INFO     | DF | Running on device cpu
+2026-05-16 16:34:45 | INFO     | DF | Model loaded
+2026-05-16 17:08:21 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 17:08:21 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 17:08:21 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 17:08:21 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 17:08:21 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 17:08:21 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 17:08:21 | INFO     | DF | Running on device cpu
+2026-05-16 17:08:21 | INFO     | DF | Model loaded
+2026-05-16 17:36:35 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 17:36:35 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 17:36:35 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 17:36:35 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 17:36:35 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 17:36:35 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 17:36:35 | INFO     | DF | Running on device cpu
+2026-05-16 17:36:35 | INFO     | DF | Model loaded
+2026-05-16 20:47:06 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 20:47:06 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 20:47:06 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 20:47:06 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 20:47:06 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 20:47:06 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 20:47:07 | INFO     | DF | Running on device cpu
+2026-05-16 20:47:07 | INFO     | DF | Model loaded
+2026-05-16 22:20:31 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-16 22:20:31 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-16 22:20:31 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-16 22:20:31 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-16 22:20:31 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-16 22:20:31 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-16 22:20:31 | INFO     | DF | Running on device cpu
+2026-05-16 22:20:31 | INFO     | DF | Model loaded
+2026-05-17 01:15:45 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-17 01:15:45 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-17 01:15:45 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-17 01:15:45 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-17 01:15:45 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-17 01:15:45 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-17 01:15:45 | INFO     | DF | Running on device cpu
+2026-05-17 01:15:45 | INFO     | DF | Model loaded
+2026-05-17 17:26:01 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-17 17:26:01 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-17 17:26:02 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-17 17:26:02 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-17 17:26:02 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-17 17:26:02 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-17 17:26:02 | INFO     | DF | Running on device cpu
+2026-05-17 17:26:02 | INFO     | DF | Model loaded
+2026-05-17 17:55:02 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-17 17:55:02 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-17 17:55:02 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-17 17:55:02 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-17 17:55:02 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-17 17:55:02 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-17 17:55:02 | INFO     | DF | Running on device cpu
+2026-05-17 17:55:02 | INFO     | DF | Model loaded
+2026-05-17 23:28:11 | INFO     | DF | Running on torch 2.4.0+cpu
+2026-05-17 23:28:11 | INFO     | DF | Running on host DESKTOP-NB19IQ2
+2026-05-17 23:28:12 | INFO     | DF | Git commit: 8980b64, branch: main
+2026-05-17 23:28:12 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-05-17 23:28:12 | INFO     | DF | Initializing model `deepfilternet3`
+2026-05-17 23:28:12 | INFO     | DF | Found checkpoint C:\Users\r\Desktop\ai-marketing-saas\services\voice-gen\models\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-05-17 23:28:12 | INFO     | DF | Running on device cpu
+2026-05-17 23:28:12 | INFO     | DF | Model loaded

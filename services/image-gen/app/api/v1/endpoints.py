@@ -1,5 +1,5 @@
 """
-API Endpoints - Image Generation Service
+API Endpoints - Image Generation Service (ULTRA FAST)
 """
 
 import time
@@ -8,7 +8,7 @@ import asyncio
 from base64 import b64encode
 from typing import Dict, Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, BackgroundTasks
 from prometheus_client import Counter, Histogram
 
 from ...models.requests import ImageGenerationRequest, ImageEditRequest
@@ -22,7 +22,6 @@ from ...models.responses import (
 )
 from ...providers.huggingface_provider import HuggingFaceProvider
 from ...services.cache_service import CacheService
-from ...utils.prompt_enhancer import prompt_enhancer
 from ...core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -48,24 +47,12 @@ generation_latency = Histogram(
     ['model']
 )
 
-cache_hits = Counter(
-    'image_cache_hits_total',
-    'Total number of cache hits',
-    ['model']
-)
-
-cache_misses = Counter(
-    'image_cache_misses_total',
-    'Total number of cache misses',
-    ['model']
-)
-
 
 @router.on_event("startup")
 async def startup_event():
     """Initialise le provider au démarrage"""
     await provider.initialize()
-    logger.info("Image Generation Service started successfully")
+    logger.info("Image Generation Service started successfully (ULTRA FAST MODE)")
 
 
 @router.on_event("shutdown")
@@ -83,7 +70,6 @@ async def health_check():
     is_healthy = await provider.health_check()
     uptime = time.time() - psutil.boot_time()
     
-    # Vérifier Redis
     redis_status = "enabled" if cache_service.enabled else "disabled"
     
     return HealthResponse(
@@ -91,7 +77,7 @@ async def health_check():
         service="image-generation-service",
         version="1.0.0",
         uptime_seconds=uptime,
-        models_loaded=list(provider.loaded_models.keys()),
+        models_loaded=list(provider.MODEL_MAPPINGS.keys()),
         cache_status=redis_status
     )
 
@@ -102,39 +88,27 @@ async def list_models():
     models = {
         "stable-diffusion-1.5": {
             "model_id": "stable-diffusion-1.5",
-            "name": "Stable Diffusion 1.5",
+            "name": "Stable Diffusion 1.5 (Fast)",
             "parameters": "860M",
-            "image_sizes": ["512x512", "768x768", "512x768"],
-            "default_size": "768x768",
-            "strengths": ["Fast", "Good Quality", "Open Source"],
-            "use_cases": ["Product Photos", "Marketing Visuals", "Social Media"],
-            "memory_required": "8GB RAM",
-            "avg_generation_time": "3-8s",
-            "languages": ["FR", "EN", "ES", "DE", "IT", "PT", "NL"]
+            "image_sizes": ["512x512", "768x768"],
+            "default_size": "512x512",
+            "strengths": ["Très rapide", "3-10 secondes", "Bonne qualité"],
+            "use_cases": ["Product Photos", "Marketing", "Social Media"],
+            "memory_required": "6GB RAM",
+            "avg_generation_time": "3-10s",
+            "languages": ["FR", "EN", "ES", "DE", "IT"]
         },
-        "stable-diffusion-2.1": {
-            "model_id": "stable-diffusion-2.1",
-            "name": "Stable Diffusion 2.1",
-            "parameters": "890M",
-            "image_sizes": ["512x512", "768x768", "768x512"],
-            "default_size": "768x768",
-            "strengths": ["Better Quality", "Open Source"],
-            "use_cases": ["Product Photos", "Marketing Visuals", "Art Creation"],
-            "memory_required": "8GB RAM",
-            "avg_generation_time": "4-10s",
-            "languages": ["FR", "EN", "ES", "DE", "IT", "PT", "NL"]
-        },
-        "sdxl": {
-            "model_id": "sdxl",
-            "name": "SDXL 1.0",
-            "parameters": "3.5B",
-            "image_sizes": ["1024x1024", "1152x896"],
-            "default_size": "1024x1024",
-            "strengths": ["High Quality", "Detailed"],
-            "use_cases": ["High-End Marketing", "Print Materials"],
-            "memory_required": "16GB RAM",
-            "avg_generation_time": "8-15s",
-            "languages": ["FR", "EN", "ES", "DE", "IT", "PT", "NL"]
+        "tiny-sd": {
+            "model_id": "tiny-sd",
+            "name": "Tiny Stable Diffusion (Ultra Fast)",
+            "parameters": "250M",
+            "image_sizes": ["512x512"],
+            "default_size": "512x512",
+            "strengths": ["Ultra rapide", "2-5 secondes", "Peu de mémoire"],
+            "use_cases": ["Quick prototypes", "Batch generation"],
+            "memory_required": "4GB RAM",
+            "avg_generation_time": "2-5s",
+            "languages": ["EN"]
         }
     }
     
@@ -152,77 +126,34 @@ async def list_models():
 @router.post("/generate/image", response_model=ImageGenerationResponse)
 async def generate_image(request: ImageGenerationRequest):
     """
-    Génère une image à partir d'un prompt avec cache Redis et amélioration multilingue
+    Génère une image OPTIMISÉE POUR VITESSE
+    
+    Temps de génération:
+    - GPU: 3-8 secondes
+    - CPU: 15-25 secondes
     """
     try:
         # Parser la taille
-        size_parts = request.size.split("x") if request.size else ["768", "768"]
-        width = int(size_parts[0])
-        height = int(size_parts[1]) if len(size_parts) > 1 else width
-        
-        # ============================================================
-        # 1. AMÉLIORATION DU PROMPT (MULTILINGUE)
-        # ============================================================
-        language = getattr(request, 'language', 'auto')
-        enhanced_prompt, detected_lang = prompt_enhancer.enhance_prompt(
-            prompt=request.prompt,
-            language=language,
-            is_marketing=True
-        )
-        
-        logger.info(f"📝 Original prompt: {request.prompt[:50]}...")
-        logger.info(f"🌍 Language: {detected_lang}")
-        logger.info(f"✨ Enhanced: {enhanced_prompt[:80]}...")
-        # ============================================================
-        
-        # ============================================================
-        # 2. VÉRIFIER LE CACHE (avec prompt original)
-        # ============================================================
-        cached = await cache_service.get(
-            prompt=request.prompt,  # Cache sur le prompt original
-            model=request.model,
-            width=width,
-            height=height,
-            steps=request.num_inference_steps
-        )
-        
-        if cached:
-            logger.info(f"✅ Cache HIT - Returning cached image")
-            cache_hits.labels(model=request.model).inc()
-            
-            return ImageGenerationResponse(
-                success=True,
-                image_id=f"cached_{hash(request.prompt) % 1000000}",
-                image_base64=cached["image_base64"],
-                image_format="PNG",
-                width=width,
-                height=height,
-                model=request.model,
-                provider="cache",
-                prompt=request.prompt,
-                negative_prompt=request.negative_prompt,
-                seed=request.seed,
-                steps=request.num_inference_steps,
-                guidance_scale=request.guidance_scale,
-                generation_time_ms=cached["generation_time_ms"],
-                cache_hit=True
-            )
-        
-        cache_misses.labels(model=request.model).inc()
-        logger.info(f"🔍 Cache MISS - Generating new image")
-        # ============================================================
-        
-        # ============================================================
-        # 3. GÉNÉRER L'IMAGE (avec prompt amélioré)
-        # ============================================================
+        if request.size:
+            size_parts = request.size.split("x")
+            width = int(size_parts[0])
+            height = int(size_parts[1]) if len(size_parts) > 1 else width
+        else:
+            width, height = 512, 512  # Taille par défaut plus petite = plus rapide
+
+        logger.info(f"🎨 Generating image: {request.prompt[:50]}...")
+        logger.info(f"   Size: {width}x{height}")
+        logger.info(f"   Steps: {request.num_inference_steps}")
+
         start_time = time.time()
-        
+
+        # Génération ULTRA RAPIDE avec steps réduits
         result = await provider.generate(
-            prompt=enhanced_prompt,  # ← Utiliser le prompt amélioré !
+            prompt=request.prompt,
             model=request.model,
             width=width,
             height=height,
-            num_inference_steps=request.num_inference_steps,
+            num_inference_steps=min(request.num_inference_steps, 15),  # Max 15 steps
             guidance_scale=request.guidance_scale,
             negative_prompt=request.negative_prompt,
             seed=request.seed
@@ -234,24 +165,9 @@ async def generate_image(request: ImageGenerationRequest):
         
         # Encoder en base64
         image_base64 = b64encode(result.image_data).decode('utf-8')
-        # ============================================================
         
-        # ============================================================
-        # 4. SAUVEGARDER DANS LE CACHE
-        # ============================================================
-        await cache_service.set(
-            prompt=request.prompt,  # Sauvegarder avec le prompt original
-            model=request.model,
-            width=width,
-            height=height,
-            steps=request.num_inference_steps,
-            image_base64=image_base64,
-            generation_time_ms=generation_time_ms
-        )
-        
-        logger.info(f"✅ Image generated in {generation_time_ms:.0f}ms and cached")
-        # ============================================================
-        
+        logger.info(f"✅ Image generated in {generation_time_ms:.0f}ms")
+
         return ImageGenerationResponse(
             success=True,
             image_id=f"img_{uuid.uuid4().hex[:8]}",
@@ -275,72 +191,30 @@ async def generate_image(request: ImageGenerationRequest):
         logger.error(f"Generation error: {str(e)}", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail={
-                "error": "InternalServerError",
-                "message": str(e)
-            }
+            detail={"error": "InternalServerError", "message": str(e)}
         )
+
+
+@router.post("/generate/image/fast", response_model=ImageGenerationResponse)
+async def generate_image_fast(request: ImageGenerationRequest):
+    """
+    Endpoint ULTRA RAPIDE pour génération d'images marketing
+    
+    Optimisations:
+    - 512x512 par défaut
+    - 10 steps d'inférence
+    - Modèle le plus rapide
+    """
+    # Forcer les paramètres rapides
+    request.size = "512x512"
+    request.num_inference_steps = min(request.num_inference_steps, 10)
+    request.model = "stable-diffusion-1.5"
+    
+    return await generate_image(request)
 
 
 @router.delete("/cache")
 async def clear_cache(pattern: str = None):
-    """
-    Vide le cache Redis
-    
-    - Sans pattern: vide tout le cache
-    - Avec pattern: vide seulement les clés correspondantes
-    """
+    """Vide le cache Redis"""
     await cache_service.clear(pattern)
-    return {
-        "message": "Cache cleared",
-        "pattern": pattern if pattern else "all"
-    }
-
-
-@router.get("/cache/stats")
-async def cache_stats():
-    """
-    Retourne les statistiques du cache
-    """
-    try:
-        from prometheus_client import REGISTRY
-        
-        hits = 0
-        misses = 0
-        
-        for metric in REGISTRY.collect():
-            if metric.name == 'image_cache_hits_total':
-                for sample in metric.samples:
-                    hits = int(sample.value)
-            if metric.name == 'image_cache_misses_total':
-                for sample in metric.samples:
-                    misses = int(sample.value)
-        
-        return {
-            "enabled": cache_service.enabled,
-            "metrics": {
-                "hits": hits,
-                "misses": misses,
-                "hit_ratio": round(hits / (hits + misses) * 100, 2) if (hits + misses) > 0 else 0
-            }
-        }
-    except Exception as e:
-        logger.error(f"Error getting cache stats: {e}")
-        return {
-            "enabled": cache_service.enabled,
-            "metrics": {
-                "hits": 0,
-                "misses": 0,
-                "hit_ratio": 0
-            },
-            "error": str(e)
-        }
-
-
-@router.post("/generate/image/edit")
-async def edit_image(request: ImageEditRequest):
-    """Édite une image (non implémenté)"""
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail={"error": "NotImplementedError", "message": "Image editing not yet implemented"}
-    )
+    return {"message": "Cache cleared", "pattern": pattern if pattern else "all"}
